@@ -1,0 +1,13 @@
+# ============================================================
+# TERRAFORM — never commit state or downloaded providers
+# ============================================================
+# The .terraform/ folder contains downloaded provider plugins (large binaries).
+# It is recreated automatically by "terraform init", so it does not belong in Git.
+terraform/.terraform/
+**/.terraform/*
+
+# State files contain sensitive data and track real cloud resources.
+# If committed, you risk deleting/overwriting real AWS infrastructure.
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
